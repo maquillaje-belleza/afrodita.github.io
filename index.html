@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <title>Afrodita Beauty Service</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            flex: 0 0 auto;
+        }
+        
+        .logo img {
+            max-width: 100%;
+            height: auto;
+            width: 60px;
+        }
+        
+        /* Menú hamburguesa para móvil */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #E4405F;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+        
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+        
+        nav ul li a:hover {
+            color: #E4405F;
+            border-bottom-color: #E4405F;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f9f3e9 0%, #fff 100%);
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: 20px;
+            color: #E4405F;
+        }
+        
+        .hero p {
+            font-size: clamp(16px, 2vw, 18px);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #666;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #E4405F;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #E4405F;
+            border-color: #E4405F;
+        }
+        
+        /* Secciones principales */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: clamp(28px, 4vw, 32px);
+            color: #E4405F;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #E4405F;
+        }
+        
+        /* Productos Grid */
+        .products {
+            background-color: #f9f3e9;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #E4405F;
+            font-size: 1.3rem;
+        }
+        
+        .product-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Promociones Grid */
+        .promotions {
+            background-color: white;
+        }
+        
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+        
+        .promotion-card {
+            background: linear-gradient(135deg, #f9f3e9 0%, #fff 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .promotion-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .promotion-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        
+        .promotion-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .promotion-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        
+        .promotion-info h3 {
+            margin-bottom: 10px;
+            color: #E4405F;
+            font-size: 1.3rem;
+        }
+
+        /* Botón de WhatsApp flotante (opcional) */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20b859;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .footer-logo img {
+            max-width: 100%;
+            height: auto;
+            width: 120px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 5px 10px;
+        }
+        
+        .footer-links a:hover {
+            color: #E4405F;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .social-icon:hover {
+            background-color: #E4405F;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        
+        /* Tablet (768px - 1024px) */
+        @media screen and (max-width: 1024px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .product-grid,
+            .promotion-grid {
+                gap: 25px;
+            }
+        }
+        
+        /* Móvil (< 768px) */
+        @media screen and (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                transition: 0.3s;
+                padding: 20px;
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                padding: 60px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .product-grid,
+            .promotion-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 10px;
+            }
+            
+            .product-image,
+            .promotion-image {
+                height: 220px;
+            }
+            
+            .product-info,
+            .promotion-info {
+                padding: 15px;
+            }
+            
+            .product-info h3,
+            .promotion-info h3 {
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .footer-links a {
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .social-icons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        /* Móvil pequeño (< 480px) */
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 14px;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+                font-size: 14px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            
+            .product-image,
+            .promotion-image {
+                height: 200px;
+            }
+            
+            .product-info h3,
+            .promotion-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .product-info p,
+            .promotion-info p {
+                font-size: 14px;
+            }
+            
+            .footer-logo img {
+                width: 100px;
+            }
+            
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .copyright {
+                font-size: 12px;
+            }
+        }
+        
+        /* Orientación horizontal en móvil */
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            nav {
+                top: 60px;
+                height: calc(100vh - 60px);
+                overflow-y: auto;
+            }
+            
+            nav ul {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imagenes/Logo afrodita vectorizado sin fondo.png" alt="Logo Afrodita">
+                </div>
+                
+                <!-- Menú hamburguesa -->
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+                        <li><a href="#productos" onclick="closeMenu()">Maquillaje</a></li>
+                        <li><a href="#promociones" onclick="closeMenu()">Manicura</a></li>
+                        <!-- Link a WhatsApp en el menú -->
+                        <li><a href="https://wa.me/528332472459?text=Hola%2C%20%C2%BFtiene%20cita%20disponible%20para...%3F" onclick="closeMenu()" target="_blank">Agendar cita</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container"> 
+            <h1>¿YA NOS CONOCES?</h1>
+            <p>En Afrodita creemos que cada mujer merece sentirse bonita y segura todos los días. Ofrecemos servicios de maquillaje y manicura pensados para resaltar tu belleza de forma natural y ayudarte a sentirte especial. Aquí encontrarás un espacio cálido y cercano, donde puedes darte un momento para ti y salir con una sonrisa.</p>
+            <a href="#productos" class="btn">Ver más</a>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="products">
+        <div class="container">
+            <h2 class="section-title">Maquillaje</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagenes/paralanochemaquillaje.png" alt="Maquillaje para día" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Para el día en $100</h3>
+                        <p>Ligero y natural, perfecto para resaltar tu belleza sin recargar.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagenes/maquillajesencillo.png" alt="Maquillaje para noche" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Para la noche en $120</h3>
+                        <p>Más intenso y definido, pensado para destacar en eventos o salidas.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagenes/maquiglam.png" alt="Maquillaje glam" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Glam en $150</h3>
+                        <p>Un look más llamativo con acabados pulidos que te harán sentir espectacular en cualquier ocasión especial.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagenes/maquiarte.png" alt="Maquillaje artístico" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Artístico en $120</h3>
+                        <p>Diseños únicos, colores y formas que transforman tu rostro en una verdadera expresión de arte.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones -->
+    <section id="promociones" class="promotions">
+        <div class="container">
+            <h2 class="section-title">Manicura</h2>
+            <div class="promotion-grid">
+                <div class="promotion-card">
+                    <div class="promotion-image">
+                        <img src="imagenes/manisencillo.jpeg" alt="Esmaltado clásico" loading="lazy">
+                    </div>
+                    <div class="promotion-info">
+                        <h3>Esmaltado clásico en $70</h3>
+                        <p>Un acabado limpio y elegante en el tono que más te guste.</p>
+                    </div>
+                </div>
+                <div class="promotion-card">
+                    <div class="promotion-image">
+                         <img src="imagenes/manimulticolor.jpeg" alt="Esmaltado clásico" loading="lazy">
+                        <div style="width: 100%; height: 100%; background-color: #ddd; display: flex; align-items: center; justify-content: center; color: #999;">
+                            [Imagen multicolor]
+                        </div>
+                    </div>
+                    <div class="promotion-info">
+                        <h3>Esmaltado multicolor en $80</h3>
+                        <p>La combinación de dos o tres colores que crean un estilo moderno y original.</p>
+                    </div>
+                </div>
+                <div class="promotion-card">
+                    <div class="promotion-image">
+                      <img src="imagenes/manisuperwow.jpeg" alt="Esmaltado clásico" loading="lazy">
+                        <div style="width: 100%; height: 100%; background-color: #ddd; display: flex; align-items: center; justify-content: center; color: #999;">
+                            [Imagen con diseño]
+                        </div>
+                    </div>
+                    <div class="promotion-info">
+                        <h3>Esmaltado con diseño en $120</h3>
+                        <p>Incluye detalles como brillos y efectos especiales que hacen tus uñas más llamativas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón flotante de WhatsApp (opcional) -->
+    <a href="https://wa.me/528332472459?text=Hola%2C%20%C2%BFtiene%20cita%20disponible%20para...%3F" class="whatsapp-float" target="_blank" title="Agendar cita por WhatsApp">
+        📱
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="imagenes/Logo blanco afrodita vectorizado.png" alt="Logo Afrodita blanco">
+                </div>
+                <div class="footer-links">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#productos">Maquillaje</a>
+                    <a href="#promociones">Manicura</a>
+                    <!-- Link a WhatsApp en el footer -->
+                    <a href="https://wa.me/528332472459?text=Hola%2C%20%C2%BFtiene%20cita%20disponible%20para...%3F" target="_blank">Agendar cita</a>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/afrodita_beautyservice?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-icon" target="_blank">IG</a>
+                </div>
+                <div class="copyright">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para menú hamburguesa -->
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('active');
+            
+            // Animación del botón hamburguesa
+            const spans = toggle.querySelectorAll('span');
+            if (nav.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+        
+        function closeMenu() {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            if (nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                const spans = toggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+        
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            
+            if (!nav.contains(event.target) && !toggle.contains(event.target) && nav.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+        
+        // Manejar cambio de orientación
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
